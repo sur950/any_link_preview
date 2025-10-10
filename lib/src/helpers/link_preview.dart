@@ -274,11 +274,11 @@ class AnyLinkPreview extends StatefulWidget {
 class AnyLinkPreviewState extends State<AnyLinkPreview> {
   BaseMetaInfo? _info;
 
-  late final String _errorImage;
-  late final String _errorTitle;
-  late final String _errorBody;
-  late final String originalLink;
-  late final bool _linkValid;
+  late String _errorImage;
+  late String _errorTitle;
+  late String _errorBody;
+  late String originalLink;
+  late bool _linkValid;
 
   bool _proxyValid = true;
   bool _loading = false;
@@ -287,6 +287,10 @@ class AnyLinkPreviewState extends State<AnyLinkPreview> {
   void initState() {
     super.initState();
 
+    initLinkPreview();
+  }
+
+  void initLinkPreview() {
     final providedLink = widget.link;
 
     _errorImage = widget.errorImage ??
@@ -311,6 +315,14 @@ class AnyLinkPreviewState extends State<AnyLinkPreview> {
 
       _loading = true;
       _getInfo(originalLink, widget.proxyUrl);
+    }
+  }
+
+  @override
+  void didUpdateWidget(AnyLinkPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.link != widget.link) {
+      initLinkPreview();
     }
   }
 
